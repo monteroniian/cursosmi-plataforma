@@ -36,7 +36,7 @@ export async function renderClassroom(containerElement, courseId, lessonOrder = 
         const videoPlayerMarkup = isLocalVideo ? `
             <video controls src="${currentLesson.video_url}" style="width: 100%; height: 100%; object-fit: contain; background: black;"></video>
         ` : `
-            <iframe src="${currentLesson.video_url || 'https://www.youtube.com/embed/dQw4w9WgXcQ'}" allowfullscreen style="width: 100%; height: 100%; border: none;"></iframe>
+            <iframe src="${currentLesson.video_url || 'https://www.youtube.com/embed/dQw4w9WgXcQ'}" allow="autoplay; fullscreen" allowfullscreen style="width: 100%; height: 100%; border: none;"></iframe>
         `;
 
         containerElement.innerHTML = `

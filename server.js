@@ -285,9 +285,9 @@ db.serialize(() => {
 
                 // Sembrar o Actualizar Curso Insignia con id 1 de Barbería
                 db.run(`INSERT OR IGNORE INTO courses (id, title, category, skills, has_certificate, price, mp_alias, payment_info, banner_url, primary_color, creator_id, onboarding_video)
-                        VALUES (1, 'Curso Profesional de Barbería & Fade Mastery (10 Módulos)', 'Barbería y Estética', 'Corte con Navaja, Degradados Fade, Arreglo de Barba, Visagismo, Bioseguridad', 1, 18500.00, 'ianmonteroni', 'Transferir al Alias Mercado Pago: ianmonteroni | Titular: Ian Monteroni.', 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80', '#e11d48', 2, 'videos/1.mov')`, () => {
+                        VALUES (1, 'Curso Profesional de Barbería & Fade Mastery (10 Módulos)', 'Barbería y Estética', 'Corte con Navaja, Degradados Fade, Arreglo de Barba, Visagismo, Bioseguridad', 1, 18500.00, 'ianmonteroni', 'Transferir al Alias Mercado Pago: ianmonteroni | Titular: Ian Monteroni.', 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80', '#e11d48', 2, 'https://drive.google.com/file/d/1jtvQi9kXMnemeoziwt2Qv1NfuLjJfrhq/preview')`, () => {
 
-                    db.run(`UPDATE courses SET title = 'Curso Profesional de Barbería & Fade Mastery (10 Módulos)', category = 'Barbería y Estética', skills = 'Corte con Navaja, Degradados Fade, Arreglo de Barba, Visagismo, Bioseguridad', price = 18500.00, mp_alias = 'ianmonteroni', payment_info = 'Transferir al Alias Mercado Pago: ianmonteroni | Titular: Ian Monteroni.', banner_url = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80', onboarding_video = 'videos/1.mov' WHERE id = 1`);
+                    db.run(`UPDATE courses SET title = 'Curso Profesional de Barbería & Fade Mastery (10 Módulos)', category = 'Barbería y Estética', skills = 'Corte con Navaja, Degradados Fade, Arreglo de Barba, Visagismo, Bioseguridad', price = 18500.00, mp_alias = 'ianmonteroni', payment_info = 'Transferir al Alias Mercado Pago: ianmonteroni | Titular: Ian Monteroni.', banner_url = 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80', onboarding_video = 'https://drive.google.com/file/d/1jtvQi9kXMnemeoziwt2Qv1NfuLjJfrhq/preview' WHERE id = 1`);
                     db.run(`DELETE FROM courses WHERE id > 1`);
 
                     const courseId = 1;
@@ -297,7 +297,7 @@ db.serialize(() => {
                         {
                             title: 'Módulo I: Introducción a la Barbería, Bioseguridad y Herramientas',
                             order: 1,
-                            video: 'videos/1.mov',
+                            video: 'https://drive.google.com/file/d/1jtvQi9kXMnemeoziwt2Qv1NfuLjJfrhq/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 1:\n\nBienvenido a la Lección 1 del Curso Profesional de Barbería. En este video aprenderás el protocolo sanitario completo y la desinfección de herramientas de corte. \n\n1. Bioseguridad y Sanitización:\n- Utilizar amonio cuaternario o spray antiséptico sobre las cuchillas de las clippers y trimmers antes y después de cada cliente.\n- Lubricación: Aplicar 3 gotas de aceite especial para máquinas en los puntos de contacto para evitar el desgaste y calentamiento.\n\n2. Identificación de Herramientas:\n- Clippers (Máquinas de corte principal) con palanca de ajuste (abierta/cerrada).\n- Trimmers o Patilleras para marcar líneas de contorno y patillas.\n- Peines de alza (Guías desde 0.5 hasta la #4).\n- Navaja barbera con hoja desechable de un solo uso.',
                             image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -310,7 +310,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 2: Visagismo, Morfología Craneal y Diagnóstico del Cliente',
                             order: 2,
-                            video: 'videos/2.mov',
+                            video: 'https://drive.google.com/file/d/15EN9G_z1jjhLeJIw4d055CxdafehnpKH/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 2:\n\nEn esta lección abordamos la técnica de visagismo y análisis de la estructura del rostro.\n\n1. Morfología Craneal:\n- Identificar remolinos en la corona y dirección natural de nacimiento del cabello.\n- Adaptar la altura del degradado según el tipo de rostro (Ovalado, Cuadrado, Redondo, Diamante).\n\n2. Diagnóstico Previo al Corte:\n- Conversar con el cliente sobre sus hábitos de peinado y tipo de producto que utiliza en su rutina diaria.\n- Inspeccionar el cuero cabelludo antes de pasar la navaja o máquinas cortadoras.',
                             image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -322,7 +322,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 3: Técnica de Degradado Low Fade (Paso a Paso)',
                             order: 3,
-                            video: 'videos/3.mov',
+                            video: 'https://drive.google.com/file/d/1etrgWT84MVFYnvI1NmFY0CTsEEXYEKju/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 3:\n\nTécnica práctica paso a paso para ejecutar un Low Fade limpio y uniforme.\n\n1. Marcación de la Primera Línea Guía:\n- Usar la palanca cerrada al 0 para trazar la línea inicial justo por encima de las patillas y la nuca baja.\n\n2. Creación del Espacio de Sombra:\n- Elevar 1 centímetro con la palanca abierta (0.5).\n- Pasar la guía #1 palanca cerrada y luego abierta.\n\n3. Cuchareo (C-Stroke):\n- Realizar el movimiento de cuchareo con la muñeca hacia afuera al llegar al tope de cada sección para no marcar líneas duras.',
                             image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -334,7 +334,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 4: Mid Fade & Conexión con Tijeras sobre Peine',
                             order: 4,
-                            video: 'videos/4.mov',
+                            video: 'https://drive.google.com/file/d/1Agjkq9xNPPSsuFCqmbPY03WtWKovFYez/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 4:\n\nDemostración de degradado a media altura (Mid Fade) y técnicas de unión con tijera.\n\n1. Posicionamiento del Mid Fade:\n- Elevar la zona de sombra a la altura de la sien y hueso occipital.\n\n2. Conexión Tijera Sobre Peine (Clipper-Over-Comb):\n- Sostener el peine en ángulo de 45 grados retirando el exceso de volumen de la corona.\n- Utilizar tijeras de corte filo dulce para integrar los laterales con la parte superior de forma fluida.',
                             image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -346,7 +346,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 5: High Fade & Skin Fade Extremo con Shaver',
                             order: 5,
-                            video: 'videos/5.mov',
+                            video: 'https://drive.google.com/file/d/150zZ1fbJ61RaTa_xri_ABXtQJhq1kkgE/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 5:\n\nTécnica de degradado alto y rasurado a cero total con la Shaver.\n\n1. High Fade:\n- La sombra inicia en la parte alta del lateral, generando un contraste intenso.\n\n2. Uso de la Máquina Rasuradora (Shaver):\n- Previamente pasar la trimmer al ras.\n- Pasar la shaver con toques suaves de abajo hacia arriba sin ejercer presión excesiva para no irritate la dermis.',
                             image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -358,7 +358,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 6: Ritual de Arreglo de Barba, Toalla Caliente y Navaja',
                             order: 6,
-                            video: 'videos/6.mov',
+                            video: 'https://drive.google.com/file/d/12M6_O9Y_Mx3ztQxswCyI-Lf7xHo-SRvL/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 6:\n\nServicio Premium de perfilado y toalla caliente para barba.\n\n1. Preparación de la Piel:\n- Aplicar aceite pre-afeitado y colocar la toalla caliente durante 2 minutos para abrir poros e hidrata el vello facial.\n\n2. Perfilado con Navaja:\n- Estirar la piel con la mano libre e inclinar la navaja a 30 grados marcando los contornos del pómulo y cuello.\n- Finalizar con toalla fría y bálsamo aftershave refrescante.',
                             image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -370,7 +370,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 7: Texturizado Top, Tijera de Entresacar y Styling',
                             order: 7,
-                            video: 'videos/7.mov',
+                            video: 'https://drive.google.com/file/d/1zISHSDyG4KKGU2HyMun190oXWDEAt9vP/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 7:\n\nTécnicas de esculpido en la zona superior y acabado final.\n\n1. Point Cutting & Entresacado:\n- Cortar en puntas con la tijera vertical para aportar textura despeinada.\n- Usar la tijera de pulir únicamente en las zonas densas a mitad de hebra.\n\n2. Productos de Styling:\n- Polvos de volumen mate para cabellos finos.\n- Pomada de fijación fuerte para peinados clásicos con brillo moderado.',
                             image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -382,7 +382,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 8: Tratamientos Capilares, Exfoliación y Lavado Profesional',
                             order: 8,
-                            video: 'videos/8.mov',
+                            video: 'https://drive.google.com/file/d/1NfAJlI6EKb-XgEaFWyH9ignMXUJG-oOZ/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 8:\n\nProtocolo de lavado de cabeza y masajes relajantes post-corte.\n\n1. Lavado en Lavacabezas:\n- Regular la temperatura del agua. Aplicar champú neutro de limpieza profunda.\n\n2. Masaje Capilar Estimulante:\n- Ejercer presión circular con las yemas de los dedos sobre las sienes y la base del cuello para activar el torrente sanguíneo.',
                             image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -394,7 +394,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 9: Marketing para Barberos, Fotografía y Gestión de Turnos',
                             order: 9,
-                            video: 'videos/9.mov',
+                            video: 'https://drive.google.com/file/d/134ekXSc9MY7xgM3f_WppQwSF8FE2JVCY/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 9:\n\nEstrategias para impulsar tu barbería y captar clientes en redes sociales.\n\n1. Fotografía de Cortes:\n- Utilizar aro de luz a 45 grados de frente para destacar las sombras del degradado.\n- Limpiar bien el cuello del cliente antes de disparar la foto.\n\n2. Fidelización & Turnos:\n- Administrar agendas de turnos online y calcular costos de insumos para fijar precios competitivos.',
                             image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -406,7 +406,7 @@ db.serialize(() => {
                         {
                             title: 'Clase 10: Proyecto Práctico Final & Evaluación para Certificación',
                             order: 10,
-                            video: 'videos/10.mov',
+                            video: 'https://drive.google.com/file/d/1cff0hhwNPQNQUb5kr6K7qGBhBo9JmM-4/preview',
                             text: 'TRANSCRIPCIÓN COMPLETA DE VIDEO 10:\n\nDemostración práctica integradora final de un corte completo Fade con barba sobre modelo real.\n\n1. Evaluación de Criterios:\n- Bioseguridad inicial, diagnóstico de rostro, simetría del degradado lateral, líneas de contorno y ritual de barba.\n\n2. Diploma Oficial CursosMi:\n- Al completar el cuestionario final con score igual o superior al 70%, se liberará automáticamente tu Certificado Digital con QR único.',
                             image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80',
                             pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
