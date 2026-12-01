@@ -26,6 +26,17 @@ export async function renderCourseDetail(containerElement, courseId, currentUser
         }
 
         const lessons = course.lessons || [];
+        const userRole = currentUser?.role || currentUser?.user?.role;
+        const activeUserId = currentUser?.id || currentUser?.user?.id;
+        const isAdmin = userRole === 'admin';
+        let hasAccess = isAdmin;
+
+        if (!hasAccess && activeUserId) {
+            try {
+                const dash = await API.getStudentDashboard(activeUserId);
+                hasAccess = (dash?.active || []).some(c => Number(c.id) === Number(course.id));
+            } catch (e) {}
+        }
 
         containerElement.innerHTML = `
             <div class="container" style="padding-top: 2rem;">
@@ -122,9 +133,18 @@ export async function renderCourseDetail(containerElement, courseId, currentUser
                                 <li style="display: flex; align-items: center; gap: 0.6rem;"><i class="fas fa-check" style="color: var(--accent-emerald);"></i> Certificado Digital Oficial con QR Único</li>
                             </ul>
 
-                            <button id="btn-start-checkout" class="btn btn-primary btn-lg btn-block">
-                                <i class="fas fa-shopping-cart"></i> Inscribirme Ahora (Mercado Pago)
-                            </button>
+                            ${hasAccess ? `
+                                <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--accent-emerald); padding: 0.65rem 0.9rem; border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 700; text-align: center; margin-bottom: 1rem;">
+                                    <i class="fas fa-check-circle"></i> ${isAdmin ? 'Acceso Total de Administrador (Sin Cargo)' : 'Ya tenés este curso desbloqueado'}
+                                </div>
+                                <a href="#/aula/${course.id}/1" class="btn btn-primary btn-lg btn-block" style="background: linear-gradient(135deg, #10b981, #059669); border: none;">
+                                    <i class="fas fa-play-circle"></i> Ingresar al Aula Virtual
+                                </a>
+                            ` : `
+                                <button id="btn-start-checkout" class="btn btn-primary btn-lg btn-block">
+                                    <i class="fas fa-shopping-cart"></i> Inscribirme Ahora (Mercado Pago)
+                                </button>
+                            `}
 
                             <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); text-align: center; font-size: 0.78rem; color: var(--text-muted);">
                                 <i class="fas fa-shield-alt" style="color: var(--accent-blue);"></i> Transacción 100% Segura con Alias / QR Mercado Pago

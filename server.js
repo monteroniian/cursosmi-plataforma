@@ -1680,15 +1680,35 @@ app.post('/api/payments/simulate-mp-webhook', (req, res) => {
 
 app.get('/api/user/enrollments/:userId', (req, res) => {
     const userId = req.params.userId;
-    const query = `
-        SELECT e.*, c.title, c.category, c.banner_url, c.primary_color, c.has_certificate, c.mp_alias
-        FROM enrollments e
-        JOIN courses c ON e.course_id = c.id
-        WHERE e.user_id = ?
-    `;
-    db.all(query, [userId], (err, rows) => {
-        if (err) return res.status(500).json({ error: 'Error al consultar inscripciones.' });
-        res.json(rows || []);
+    db.get(`SELECT role FROM users WHERE id = ?`, [userId], (roleErr, userRow) => {
+        if (roleErr) return res.status(500).json({ error: 'Error al consultar usuario.' });
+
+        if (userRow && userRow.role === 'admin') {
+            const adminQuery = `
+                SELECT COALESCE(e.id, c.id) as id, ? as user_id, c.id as course_id,
+                       'approved' as status, COALESCE(e.progress, 0) as progress,
+                       COALESCE(e.enrolled_at, c.created_at) as enrolled_at,
+                       c.title, c.category, c.banner_url, c.primary_color, c.has_certificate, c.mp_alias
+                FROM courses c
+                LEFT JOIN enrollments e ON e.course_id = c.id AND e.user_id = ?
+                ORDER BY c.id ASC
+            `;
+            return db.all(adminQuery, [Number(userId), userId], (err, rows) => {
+                if (err) return res.status(500).json({ error: 'Error al consultar inscripciones.' });
+                res.json(rows || []);
+            });
+        }
+
+        const query = `
+            SELECT e.*, c.title, c.category, c.banner_url, c.primary_color, c.has_certificate, c.mp_alias
+            FROM enrollments e
+            JOIN courses c ON e.course_id = c.id
+            WHERE e.user_id = ?
+        `;
+        db.all(query, [userId], (err, rows) => {
+            if (err) return res.status(500).json({ error: 'Error al consultar inscripciones.' });
+            res.json(rows || []);
+        });
     });
 });
 
@@ -1753,7 +1773,8 @@ app.post('/api/user/lessons/toggle', (req, res) => {
                 const doneCount = doneRow ? doneRow.done : 0;
                 const progress = Math.min(100, Math.round((doneCount / totalLessons) * 100));
 
-                db.run(`UPDATE enrollments SET progress = ? WHERE user_id = ? AND course_id = ?`, [progress, user_id, course_id], (err) => {
+                db.run(`INSERT INTO enrollments (user_id, course_id, status, progress) VALUES (?, ?, 'approved', ?)
+                        ON CONFLICT(user_id, course_id) DO UPDATE SET progress = excluded.progress`, [user_id, course_id, progress], (err) => {
                     let certificateEarned = false;
 
                     if (progress >= 100) {
@@ -1812,14 +1833,6 @@ app.get('/api/user/certificates/:userId', (req, res) => {
 app.get('/api/student/dashboard/:userId', (req, res) => {
     const userId = req.params.userId;
 
-    // 1. Cursos Activos (enrollments aprobados)
-    const queryActive = `
-        SELECT c.*, e.progress, e.enrolled_at
-        FROM enrollments e
-        JOIN courses c ON e.course_id = c.id
-        WHERE e.user_id = ? AND e.status = 'approved'
-    `;
-
     // 2. Pagos Pendientes (comprobantes en revisión)
     const queryPending = `
         SELECT p.*, c.title as course_title, c.banner_url
@@ -1836,13 +1849,30 @@ app.get('/api/student/dashboard/:userId', (req, res) => {
         WHERE cert.user_id = ?
     `;
 
-    db.all(queryActive, [userId], (err, activeRows) => {
-        db.all(queryPending, [userId], (err, pendingRows) => {
-            db.all(queryCompleted, [userId], (err, completedRows) => {
-                res.json({
-                    active: activeRows || [],
-                    pending: pendingRows || [],
-                    completed: completedRows || []
+    db.get(`SELECT role FROM users WHERE id = ?`, [userId], (roleErr, userRow) => {
+        const isAdmin = userRow && userRow.role === 'admin';
+
+        // 1. Cursos Activos: los administradores tienen acceso automático a todos los cursos sin pagar
+        const queryActive = isAdmin ? `
+            SELECT c.*, COALESCE(e.progress, 0) as progress, COALESCE(e.enrolled_at, c.created_at) as enrolled_at
+            FROM courses c
+            LEFT JOIN enrollments e ON e.course_id = c.id AND e.user_id = ?
+            ORDER BY c.id ASC
+        ` : `
+            SELECT c.*, e.progress, e.enrolled_at
+            FROM enrollments e
+            JOIN courses c ON e.course_id = c.id
+            WHERE e.user_id = ? AND e.status = 'approved'
+        `;
+
+        db.all(queryActive, [userId], (err, activeRows) => {
+            db.all(queryPending, [userId], (err, pendingRows) => {
+                db.all(queryCompleted, [userId], (err, completedRows) => {
+                    res.json({
+                        active: activeRows || [],
+                        pending: isAdmin ? [] : (pendingRows || []),
+                        completed: completedRows || []
+                    });
                 });
             });
         });
